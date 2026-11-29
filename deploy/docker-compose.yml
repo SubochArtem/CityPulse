@@ -351,6 +351,27 @@ services:
       - /run/udev/data:/run/udev/data:ro
       - /run/containerd/containerd.sock:/run/containerd/containerd.sock:ro
 
+  grafana-plugins:
+    image: grafana/grafana:13.2.7
+    restart: on-failure
+    entrypoint: ["sh", "-c"]
+    command:
+      - |
+        set -e
+        for plugin in grafana-lokiexplore-app@3.2.0 grafana-metricsdrilldown-app@3.0.0; do
+          id=$${plugin%@*}
+          version=$${plugin#*@}
+          manifest=/var/lib/grafana/plugins/$$id/plugin.json
+          if grep -Eq "\"version\": *\"$$version\"" $$manifest 2>/dev/null; then
+            echo "$$id $$version already installed"
+            continue
+          fi
+          rm -rf /var/lib/grafana/plugins/$$id
+          grafana cli --pluginsDir /var/lib/grafana/plugins plugins install $$id $$version
+        done
+    volumes:
+      - grafana_data:/var/lib/grafana
+
   grafana:
     <<: *defaults
     image: grafana/grafana:13.2.7
@@ -359,6 +380,8 @@ services:
         condition: service_healthy
       prometheus:
         condition: service_healthy
+      grafana-plugins:
+        condition: service_completed_successfully
     mem_limit: 384m
     environment:
       GF_SECURITY_ADMIN_USER: admin
