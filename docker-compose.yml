@@ -301,7 +301,7 @@ services:
     container_name: citypulse_loki
     command: ["-config.file=/etc/loki/loki.yaml"]
     volumes:
-      - ./deploy/observability/loki.yaml:/etc/loki/loki.yaml:ro
+      - ./deploy/observability/loki:/etc/loki:ro
       - loki_data:/loki
     healthcheck:
       test: ["CMD", "/usr/bin/loki", "-health"]
@@ -320,7 +320,7 @@ services:
       - --storage.tsdb.retention.time=7d
       - --web.enable-remote-write-receiver
     volumes:
-      - ./deploy/observability/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ./deploy/observability/prometheus:/etc/prometheus:ro
       - prometheus_data:/prometheus
     healthcheck:
       test: ["CMD", "wget", "-q", "--spider", "http://127.0.0.1:9090/-/ready"]
@@ -351,7 +351,7 @@ services:
     environment:
       COMPOSE_PROJECT: citypulse
     volumes:
-      - ./deploy/observability/config.alloy:/etc/alloy/config.alloy:ro
+      - ./deploy/observability/alloy:/etc/alloy:ro
       - alloy_data:/var/lib/alloy/data
       - /var/run/docker.sock:/var/run/docker.sock:ro
       - /proc:/host/proc:ro

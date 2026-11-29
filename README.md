@@ -301,7 +301,7 @@ The workflow can also be started by hand from the Actions tab (**Docker images â
 | File | What |
 | --- | --- |
 | `deploy/docker-compose.yml` | The same services as locally, but with images from GHCR (`IMAGE_TAG`), `restart: unless-stopped`, log rotation and no ports exposed except Caddy |
-| `deploy/Caddyfile` | HTTPS for `DOMAIN` with an automatic Let's Encrypt certificate. `/api`, `/bff` and `/hubs` go to the gateway, `/polls-images` to MinIO, everything else to the frontend |
+| `deploy/caddy/Caddyfile` | HTTPS for `DOMAIN` with an automatic Let's Encrypt certificate. `/api`, `/bff` and `/hubs` go to the gateway, `/polls-images` to MinIO, everything else to the frontend |
 | `deploy/.env.example` | Template for the server `.env` |
 
 Data (PostgreSQL, MongoDB, MinIO, Redis, Caddy certificates) lives in Docker volumes and survives deploys. Database migrations run when Users and Polls start. The whole stack uses about 1 GB of RAM.

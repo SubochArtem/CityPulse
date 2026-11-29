@@ -59,7 +59,7 @@ services:
       - "443:443"
       - "443:443/udp"
     volumes:
-      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - ./caddy:/etc/caddy:ro
       - caddy_data:/data
       - caddy_config:/config
 
@@ -285,7 +285,7 @@ services:
     command: ["-config.file=/etc/loki/loki.yaml"]
     mem_limit: 384m
     volumes:
-      - ./observability/loki.yaml:/etc/loki/loki.yaml:ro
+      - ./observability/loki:/etc/loki:ro
       - loki_data:/loki
     healthcheck:
       test: ["CMD", "/usr/bin/loki", "-health"]
@@ -305,7 +305,7 @@ services:
       - --web.enable-remote-write-receiver
     mem_limit: 384m
     volumes:
-      - ./observability/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ./observability/prometheus:/etc/prometheus:ro
       - prometheus_data:/prometheus
     healthcheck:
       test: ["CMD", "wget", "-q", "--spider", "http://127.0.0.1:9090/-/ready"]
@@ -335,7 +335,7 @@ services:
       COMPOSE_PROJECT: citypulse
       GOMEMLIMIT: 400MiB
     volumes:
-      - ./observability/config.alloy:/etc/alloy/config.alloy:ro
+      - ./observability/alloy:/etc/alloy:ro
       - alloy_data:/var/lib/alloy/data
       - /var/run/docker.sock:/var/run/docker.sock:ro
       - /proc:/host/proc:ro
