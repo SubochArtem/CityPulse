@@ -54,6 +54,22 @@ prometheus.exporter.cadvisor "containers" {
   storage_duration             = "2m"
   store_container_labels       = false
   allowlisted_container_labels = ["com.docker.compose.service"]
+  disabled_metrics             = [
+    "advtcp",
+    "cpu_topology",
+    "cpuset",
+    "disk",
+    "diskIO",
+    "hugetlb",
+    "memory_numa",
+    "percpu",
+    "process",
+    "referenced_memory",
+    "resctrl",
+    "sched",
+    "tcp",
+    "udp",
+  ]
 }
 
 prometheus.scrape "exporters" {
