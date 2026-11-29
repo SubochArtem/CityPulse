@@ -301,7 +301,7 @@ Workflow можно запустить и вручную на вкладке Act
 | Файл | Что |
 | --- | --- |
 | `deploy/docker-compose.yml` | Те же сервисы, что и локально, но с образами из GHCR (`IMAGE_TAG`), `restart: unless-stopped`, ротацией логов и без открытых портов, кроме Caddy |
-| `deploy/Caddyfile` | HTTPS для `DOMAIN` с автоматическим сертификатом Let's Encrypt. `/api`, `/bff` и `/hubs` идут в gateway, `/polls-images` в MinIO, всё остальное во фронтенд |
+| `deploy/caddy/Caddyfile` | HTTPS для `DOMAIN` с автоматическим сертификатом Let's Encrypt. `/api`, `/bff` и `/hubs` идут в gateway, `/polls-images` в MinIO, всё остальное во фронтенд |
 | `deploy/.env.example` | Шаблон `.env` для сервера |
 
 Данные (PostgreSQL, MongoDB, MinIO, Redis, сертификаты Caddy) хранятся в Docker volumes и переживают деплои. Миграции баз выполняются при старте Users и Polls. Весь стек занимает около 1 ГБ оперативной памяти.
