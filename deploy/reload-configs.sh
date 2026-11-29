@@ -7,7 +7,8 @@ state_dir=.config-hashes
 mkdir -p "$state_dir"
 
 hash_dir() {
-  find "$1" -type f -print0 | sort -z | xargs -0 sha256sum | sha256sum | cut -d' ' -f1
+  local dir=$1
+  find "$dir" -type f -print0 | sort -z | xargs -0 sha256sum | sha256sum | cut -d' ' -f1
 }
 
 apply_if_changed() {
@@ -20,7 +21,7 @@ apply_if_changed() {
   local previous
   previous=$(cat "$state_dir/$service" 2>/dev/null || true)
 
-  if [ "$current" = "$previous" ]; then
+  if [[ "$current" == "$previous" ]]; then
     echo "$service: config unchanged"
     return
   fi
