@@ -382,7 +382,7 @@ services:
         condition: service_healthy
       grafana-plugins:
         condition: service_completed_successfully
-    mem_limit: 384m
+    mem_limit: 512m
     environment:
       GF_SECURITY_ADMIN_USER: admin
       GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:?GRAFANA_ADMIN_PASSWORD is required}
