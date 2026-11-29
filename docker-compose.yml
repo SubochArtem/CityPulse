@@ -377,18 +377,18 @@ services:
     command:
       - |
         set -e
-        for plugin in grafana-lokiexplore-app@3.2.0 grafana-metricsdrilldown-app@3.0.0; do
-          id=$${plugin%@*}
-          version=$${plugin#*@}
+        while read -r id version; do
+          [ -n "$$id" ] || continue
           manifest=/var/lib/grafana/plugins/$$id/plugin.json
           if grep -Eq "\"version\": *\"$$version\"" $$manifest 2>/dev/null; then
             echo "$$id $$version already installed"
             continue
           fi
           rm -rf /var/lib/grafana/plugins/$$id
-          grafana cli --pluginsDir /var/lib/grafana/plugins plugins install $$id $$version
-        done
+          grafana cli --pluginsDir /var/lib/grafana/plugins plugins install $$id $$version < /dev/null
+        done < /etc/grafana-plugins/plugins.txt
     volumes:
+      - ./deploy/observability/grafana:/etc/grafana-plugins:ro
       - grafana_data:/var/lib/grafana
 
   grafana:

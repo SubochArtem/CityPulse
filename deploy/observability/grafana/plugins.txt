@@ -1,0 +1,2 @@
+grafana-lokiexplore-app 3.2.0
+grafana-metricsdrilldown-app 3.0.0
