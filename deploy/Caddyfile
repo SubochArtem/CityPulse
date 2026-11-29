@@ -9,6 +9,12 @@
 		reverse_proxy gateway:8080
 	}
 
+	redir /grafana /grafana/ 308
+
+	handle /grafana/* {
+		reverse_proxy grafana:3000
+	}
+
 	handle /polls-images/* {
 		reverse_proxy minio:9000
 	}
