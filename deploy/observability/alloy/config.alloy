@@ -33,7 +33,39 @@ loki.source.docker "containers" {
   targets       = discovery.docker.containers.targets
   labels        = {"project" = sys.env("COMPOSE_PROJECT")}
   relabel_rules = discovery.relabel.containers.rules
-  forward_to    = [loki.write.local.receiver]
+  forward_to    = [loki.process.dotnet.receiver]
+}
+
+loki.process "dotnet" {
+  stage.match {
+    selector = "{service=~\"gateway|users|polls|feedback\"}"
+
+    stage.json {
+      expressions = {
+        level    = "LogLevel",
+        category = "Category",
+        trace_id = "Scopes[?TraceId] | [0].TraceId",
+      }
+    }
+
+    stage.template {
+      source   = "level"
+      template = "{{ ToLower .Value }}"
+    }
+
+    stage.labels {
+      values = {level = ""}
+    }
+
+    stage.structured_metadata {
+      values = {
+        category = "",
+        trace_id = "",
+      }
+    }
+  }
+
+  forward_to = [loki.write.local.receiver]
 }
 
 loki.write "local" {

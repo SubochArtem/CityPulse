@@ -35,6 +35,12 @@ x-rabbitmq: &rabbitmq
 x-redis: &redis
   Redis__ConnectionString: redis:6379
 
+x-json-logging: &json-logging
+  Logging__Console__FormatterName: json
+  Logging__Console__FormatterOptions__IncludeScopes: "true"
+  Logging__Console__FormatterOptions__UseUtcTimestamp: "true"
+  Logging__Console__FormatterOptions__TimestampFormat: yyyy-MM-ddTHH:mm:ss.fffZ
+
 services:
   minio:
     image: cgr.dev/chainguard/minio:latest
@@ -174,7 +180,7 @@ services:
         condition: service_healthy
     healthcheck: *app-healthcheck
     environment:
-      <<: [*auth0, *rabbitmq, *redis]
+      <<: [*auth0, *rabbitmq, *redis, *json-logging]
       DatabaseSettings__ApplyMigrationsOnStartup: true
       ConnectionStrings__DefaultConnection: Host=users-db;Port=5432;Database=CityPulse;Username=${POSTGRES_USER};Password=${POSTGRES_PASSWORD}
       GrpcSettings__CitiesServiceUrl: http://polls:8081
@@ -206,7 +212,7 @@ services:
         condition: service_completed_successfully
     healthcheck: *app-healthcheck
     environment:
-      <<: [*auth0, *rabbitmq]
+      <<: [*auth0, *rabbitmq, *json-logging]
       DatabaseSettings__ApplyMigrationsOnStartup: true
       DatabaseSettings__ConnectionString: Host=polls-db;Port=5432;Database=CityPulse_polls;Username=${POSTGRES_USER};Password=${POSTGRES_PASSWORD}
       ImageStorage__Endpoint: minio:9000
@@ -240,7 +246,7 @@ services:
         condition: service_healthy
     healthcheck: *app-healthcheck
     environment:
-      <<: [*auth0, *rabbitmq, *redis]
+      <<: [*auth0, *rabbitmq, *redis, *json-logging]
       MongoDb__ConnectionString: mongodb://${MONGO_INITDB_ROOT_USERNAME}:${MONGO_INITDB_ROOT_PASSWORD}@mongodb:27017/?authSource=admin
       GrpcSettings__IdeasServiceUrl: http://polls:8081
 
@@ -264,7 +270,7 @@ services:
     ports:
       - "8080:8080"
     environment:
-      <<: *redis
+      <<: [*redis, *json-logging]
       Bff__Enabled: true
       Bff__Domain: ${AUTH0_DOMAIN:-}
       Bff__ClientId: ${AUTH0_WEB_CLIENT_ID:-}
