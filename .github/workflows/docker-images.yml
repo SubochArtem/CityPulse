@@ -98,7 +98,7 @@ jobs:
         env:
           DEPLOY_TARGET: ${{ secrets.DEPLOY_USER }}@${{ secrets.DEPLOY_HOST }}
         run: |
-          tar -czhf - -C deploy docker-compose.yml Caddyfile minio observability \
+          tar -czhf - -C deploy docker-compose.yml reload-configs.sh caddy minio observability \
             | ssh -i ~/.ssh/deploy_key -o ConnectTimeout=30 "$DEPLOY_TARGET" 'tar -xzf - -C /opt/citypulse'
 
       - name: Start new version
@@ -112,5 +112,6 @@ jobs:
             export IMAGE_TAG=$IMAGE_TAG
             docker compose pull --quiet
             docker compose up -d --wait --wait-timeout 300 --remove-orphans
+            ./reload-configs.sh
             docker image prune -f
           "
