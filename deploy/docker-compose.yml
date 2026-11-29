@@ -330,9 +330,10 @@ services:
         condition: service_healthy
       prometheus:
         condition: service_healthy
-    mem_limit: 256m
+    mem_limit: 512m
     environment:
       COMPOSE_PROJECT: citypulse
+      GOMEMLIMIT: 400MiB
     volumes:
       - ./observability/config.alloy:/etc/alloy/config.alloy:ro
       - alloy_data:/var/lib/alloy/data
